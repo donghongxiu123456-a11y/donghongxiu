@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>世界杯比分预测</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-media" aria-hidden="true"></div>
+        <div class="hero-content">
+          <p class="eyebrow">FIFA World Cup Predictor</p>
+          <h1 id="page-title">世界杯比分预测</h1>
+          <p class="hero-copy">今天填写明日赛程预测，记录胜方、比分和信心指数。</p>
+        </div>
+      </section>
+
+      <section class="status-band" aria-label="预测日期">
+        <div>
+          <span class="label">预测日期</span>
+          <strong id="todayLabel"></strong>
+        </div>
+        <div>
+          <span class="label">比赛日期</span>
+          <strong id="tomorrowLabel"></strong>
+        </div>
+        <div>
+          <span class="label">已预测</span>
+          <strong><span id="completeCount">0</span>/<span id="matchCount">0</span></strong>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <aside class="panel" aria-labelledby="add-match-title">
+          <h2 id="add-match-title">新增明日比赛</h2>
+          <form id="matchForm" class="match-form">
+            <label>
+              主队
+              <input id="homeTeam" name="homeTeam" type="text" placeholder="例如 巴西" required />
+            </label>
+            <label>
+              客队
+              <input id="awayTeam" name="awayTeam" type="text" placeholder="例如 法国" required />
+            </label>
+            <label>
+              开赛时间
+              <input id="kickoffTime" name="kickoffTime" type="time" value="20:00" required />
+            </label>
+            <button class="primary-button" type="submit">添加比赛</button>
+          </form>
+
+          <div class="quick-actions" aria-label="快捷操作">
+            <button id="seedButton" type="button">载入示例赛程</button>
+            <button id="clearButton" type="button">清空预测</button>
+          </div>
+        </aside>
+
+        <section class="fixtures" aria-labelledby="fixtures-title">
+          <div class="section-heading">
+            <div>
+              <span class="label">Tomorrow</span>
+              <h2 id="fixtures-title">明日比赛预测</h2>
+            </div>
+            <button id="exportButton" class="ghost-button" type="button">导出预测</button>
+          </div>
+          <div id="matchList" class="match-list"></div>
+          <p id="emptyState" class="empty-state">还没有比赛。添加明日赛程后即可预测比分。</p>
+        </section>
+      </section>
+
+      <section class="summary" aria-labelledby="summary-title">
+        <div class="section-heading">
+          <div>
+            <span class="label">Bet-style Slip</span>
+            <h2 id="summary-title">预测单</h2>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>时间</th>
+                <th>对阵</th>
+                <th>赛果</th>
+                <th>比分</th>
+                <th>信心</th>
+              </tr>
+            </thead>
+            <tbody id="summaryBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <template id="matchTemplate">
+      <article class="match-card">
+        <div class="match-topline">
+          <time class="kickoff"></time>
+          <button class="icon-button remove-match" type="button" aria-label="删除比赛">×</button>
+        </div>
+        <div class="teams">
+          <strong class="home-name"></strong>
+          <span>vs</span>
+          <strong class="away-name"></strong>
+        </div>
+        <div class="pick-row" role="group" aria-label="选择赛果">
+          <button class="pick-button" type="button" data-result="home">主胜</button>
+          <button class="pick-button" type="button" data-result="draw">平局</button>
+          <button class="pick-button" type="button" data-result="away">客胜</button>
+        </div>
+        <div class="score-row">
+          <label>
+            主队进球
+            <input class="home-score" type="number" min="0" max="20" inputmode="numeric" value="1" />
+          </label>
+          <span class="score-divider">:</span>
+          <label>
+            客队进球
+            <input class="away-score" type="number" min="0" max="20" inputmode="numeric" value="0" />
+          </label>
+        </div>
+        <label class="confidence">
+          信心指数
+          <input class="confidence-range" type="range" min="1" max="5" value="3" />
+          <span class="confidence-value">3星</span>
+        </label>
+      </article>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
